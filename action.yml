@@ -1,0 +1,24 @@
+name: SpyreSec domain grade
+description: Fails the job when the external security score of your domain (TLS, headers, email, DNS) is below the minimum you set.
+author: SpyreSec
+branding:
+  icon: shield
+  color: blue
+inputs:
+  api-key:
+    description: SpyreSec API key (Account > Integrations). A read-only key is enough. Keep it in the repository secrets.
+    required: true
+  domain:
+    description: A verified domain of your SpyreSec account, for example example.com.
+    required: true
+  min-score:
+    description: Lowest score that passes, from 0 to 100.
+    default: "80"
+outputs:
+  score:
+    description: Latest score, from 0 to 100.
+  grade:
+    description: Latest grade, from A+ to F.
+runs:
+  using: node24
+  main: index.mjs
